@@ -244,7 +244,7 @@ The shared skill lives at `skills/diagram-design/`. Pi discovers it through the 
 | Change it later | Edit the text | Edit the canvas | Ask the agent again, or edit the SVG |
 | Existing diagrams | | | Redraws Mermaid, draw.io, Excalidraw and PlantUML files |
 
-The downsides are real. Output quality depends on the model you run it with, and the same prompt can lay out differently twice. The result is not an editable source format: there is no text to diff in a pull request and no canvas to drag a box on. For docs that live in Git and change every sprint, Mermaid is still the better fit. Diagram Design is for the diagram you are going to publish.
+It has real downsides. Output quality depends on the model you run it with, and the same prompt can lay out differently twice. The result is not an editable source format: there is no text to diff in a pull request and no canvas to drag a box on. For docs that live in Git and change every sprint, Mermaid is still the better fit. Diagram Design is for the diagram you are going to publish.
 
 ---
 
@@ -367,15 +367,13 @@ Axonometric plan uses the same projection for one floor or one site: walls cut a
 
 SBGN draws a biological process as a bipartite species/process map: macromolecules and process squares inside a compartment, with consumption, production, reversible, and modulation arcs. See the [carotenoid cleavage example](skills/diagram-design/assets/example-sbgn.html) and its [reference](skills/diagram-design/references/type-sbgn.md). Architecture and Nested remain the types for runtime systems and containment without reactions.
 
-**Browse the live gallery:** [cathrynlavery.github.io/diagram-design](https://cathrynlavery.github.io/diagram-design/), or open [`skills/diagram-design/assets/index.html`](skills/diagram-design/assets/index.html) locally to flip through every diagram with light / dark / full-editorial tabs. Each type has one number, 01 to 54; its variants and worked examples carry the same number with a letter. The searchable diagram navigation starts open; click the preview to collapse it and use **Diagrams** to reopen it. The active diagram name and variant controls stay visible.
+Browse the live gallery at [cathrynlavery.github.io/diagram-design](https://cathrynlavery.github.io/diagram-design/), or open [`skills/diagram-design/assets/index.html`](skills/diagram-design/assets/index.html) locally to flip through every diagram with light / dark / full-editorial tabs. Each type has one number, 01 to 54; its variants and worked examples carry the same number with a letter. The searchable diagram navigation starts open; click the preview to collapse it and use **Diagrams** to reopen it. The active diagram name and variant controls stay visible.
 
 ---
 
 ## Onboarding: make it look like *your* brand
 
-The whole point is editorial diagrams in **your** colors and typography, not a generic template.
-
-Out of the box, diagrams render in a **jet-black + tangerine** palette (white-smoke paper, jet-black ink, a darkened tangerine accent that clears 4.5:1 contrast as text, blue-slate muted, silver hairlines). Good enough to screenshot straight away. Sixty seconds of onboarding is better: the skill pulls your brand from your website and applies it across every diagram.
+Out of the box, diagrams render in a jet-black and tangerine palette: white-smoke paper, jet-black ink, a darkened tangerine accent that clears 4.5:1 contrast as text, blue-slate for muted text, and silver hairlines. That's fine to screenshot as is, but about a minute of onboarding pulls your colors and typography from your website and applies them to every diagram.
 
 ### The flow
 
@@ -390,9 +388,9 @@ Agent:   → fetches the homepage
 You:     "yes, apply it"
 ```
 
-Every new diagram now uses your colors. Your website's paper color becomes the diagram background. Your CTA color becomes the focal accent. Your body font stack becomes the node label family.
+From then on, each new diagram uses your site's background as its paper, your CTA color as the focal accent, and your body font stack for node labels.
 
-Brand matching also emits a fidelity receipt: sampled URLs, exact color roles, font families and weights, font source URLs, and any fallback. Public site fonts are used directly and verified after rendering rather than silently replaced with generic system fonts.
+Brand matching also emits a fidelity receipt: sampled URLs, exact color roles, font families and weights, font source URLs, and any fallback. Public site fonts are used directly and checked after rendering, so a generic system font can't stand in for yours without the receipt saying so.
 
 ### What gets extracted
 
@@ -469,7 +467,7 @@ Motion is optional and does not create another visual type. [`animation.md`](ski
 
 ## Import from draw.io, Mermaid, Excalidraw, or PlantUML
 
-Already have diagrams in draw.io / diagrams.net, Mermaid, Excalidraw, or PlantUML? Point the skill at the source and it **redraws** them: same content, this design system, at whatever size the destination needs.
+Already have diagrams in draw.io / diagrams.net, Mermaid, Excalidraw, or PlantUML? Point the skill at the source and it redraws the same content in this design system, sized for wherever it's going.
 
 [![Redrawn from a .drawio file](docs/screenshots/thumbs/import-drawio.webp)](docs/screenshots/import-drawio.png)
 
@@ -494,14 +492,14 @@ For Excalidraw, it accepts `.excalidraw` and `.excalidraw.json` scene files (not
 
 ### The four dials
 
-The point isn't conversion, it's **fitting the output to where it's going**. Same source file, three different diagrams:
+Four dials fit the redraw to its destination, so one source file can become three quite different diagrams:
 
 | Dial | Options | What it changes |
 |---|---|---|
 | **Format** | `html` · `svg` · `png` · `html+png` | The deliverable. SVG for Figma, PNG for slides, HTML for the web. |
 | **Size** | `doc-inline` · `doc-wide` · `slide-16x9` · `slide-4x3` · `social-og` · `social-square` · `print-a4-landscape` · `print-a3-landscape` · `print-letter-landscape` · `fit` | The `viewBox` **and the type ramp**: a projected slide gets 16px node names, not 12px. |
 | **Detail** | `faithful` (≤24 nodes, zoned) · `balanced` (≤12) · `simplified` (≤7) | How much of the source survives, via a fixed degrade ladder: decorations, then duplicates, then leaf clusters, then infrastructure. |
-| **Audience** | `engineer` · `mixed` · `executive` | The *wording*, not the count. `Auth Service / JWT · RS256 · :8443` → `Auth Service / token check` → `Sign-in`. |
+| **Audience** | `engineer` · `mixed` · `executive` | Wording only; the node count stays the same. `Auth Service / JWT · RS256 · :8443` → `Auth Service / token check` → `Sign-in`. |
 
 Every import ends with a **fidelity ledger** listing what got merged, collapsed, or dropped. You know the source; you'd notice anyway.
 
@@ -634,7 +632,7 @@ On Windows, use `"command": "python"` and a path such as `"C:\\Users\\you\\diagr
 
 ## Architecture
 
-Progressive disclosure. `SKILL.md` routes behavior first when needed, then layout. Semantic, type, and animation references load only when relevant.
+The skill uses progressive disclosure: `SKILL.md` routes behavior first when needed, then layout. Semantic, type, and animation references load only when relevant.
 
 ```
 diagram-design/
@@ -808,7 +806,7 @@ At startup, the agent sees only the skill name and description. When a request m
 | "Redraw this PlantUML sequence for my deck" | `SKILL.md` + `references/import-plantuml.md` + `references/output-spec.md` + the chosen type's reference |
 | Routine static diagram-making (any visual type) | `SKILL.md` + that one type's reference, plus `references/primitives-core.md` or `references/layout-budget.md` only when it needs exact markup or a per-type budget row |
 
-No matter how many types exist, the agent only reads the one you need. Add a new type tomorrow and nothing else changes.
+The agent reads only the reference for the type you asked for, so adding a new type doesn't change what it loads for any other.
 
 ---
 
@@ -826,7 +824,7 @@ If any of these fail, that's a bug worth filing.
 
 ## The design system (in one paragraph)
 
-One accent color, 1 or 2 focal elements per diagram. Three font families: Instrument Serif (title + italic callouts), Geist sans (node names), Geist Mono (technical sublabels). 1px hairline borders, no shadows, max border-radius 10px. Every coordinate, width, and gap is divisible by 4. That rule is non-negotiable; it's what keeps the diagrams from feeling AI-generated. Mono is for technical content (ports, URLs, field types), not a blanket "dev" aesthetic. Accent-tinted focal nodes draw the eye to the 1 or 2 things that matter. Full spec in [`SKILL.md`](skills/diagram-design/SKILL.md#5-design-system).
+One accent color, used only on the 1 or 2 focal nodes in each diagram. Three font families: Instrument Serif (title + italic callouts), Geist sans (node names), Geist Mono (technical sublabels). 1px hairline borders, no shadows, max border-radius 10px. Every coordinate, width, and gap is divisible by 4. That rule is non-negotiable; it's what keeps the diagrams from feeling AI-generated. Mono is for technical content (ports, URLs, field types), not a blanket "dev" aesthetic. Full spec in [`SKILL.md`](skills/diagram-design/SKILL.md#5-design-system).
 
 ---
 
@@ -840,11 +838,11 @@ One accent color, 1 or 2 focal elements per diagram. Three font families: Instru
 
 ## When *not* to use this skill
 
-- **Diagrams that live in Git and change every sprint** → Mermaid. It diffs, and GitHub renders it.
-- **Quick unicode diagrams** for tweets or terminal output → wiretext-style skill.
-- **Lists of anything** → a table or bullets.
-- **Before/after comparisons** → a table.
-- **One-shape "diagrams"** (a single box with a label) → just write the sentence.
+- Diagrams that live in Git and change every sprint: use Mermaid. It diffs, and GitHub renders it.
+- Quick unicode diagrams for tweets or terminal output: use a wiretext-style skill.
+- Lists of anything: use a table or bullets.
+- Before/after comparisons: use a table.
+- One-shape "diagrams" (a single box with a label): just write the sentence.
 
 Before drawing, ask: *would a reader learn more from this than from a well-written paragraph?* If no, don't draw.
 
